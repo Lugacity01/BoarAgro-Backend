@@ -10,3 +10,5 @@ router.put('/:id', authenticateToken, authorizeRoles('SUPERADMIN'), updateUser);
 router.delete('/:id', authenticateToken, authorizeRoles('SUPERADMIN'), deleteUser);
 
 export default router;
+
+

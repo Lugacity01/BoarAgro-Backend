@@ -16,3 +16,5 @@ router.post('/', upload.single('document'), createApplication); // Public route 
 router.delete('/:id', authenticateToken, deleteApplication);
 
 export default router;
+
+
