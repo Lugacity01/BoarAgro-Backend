@@ -24,14 +24,16 @@ app.use(cors({
             'http://localhost:3001',
             'https://boaragro.com',
             'https://www.boaragro.com',
+            'https://boaragro.vercel.app',
             process.env.FRONTEND_URL,
         ].filter(Boolean);
 
-        // Allow requests with no origin (e.g. Postman, server-to-server)
-        if (!origin || allowedOrigins.includes(origin)) {
+        // Allow requests with no origin (e.g. Postman) or allowed origins
+        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
             callback(null, true);
         } else {
-            callback(new Error(`CORS: origin ${origin} not allowed`));
+            // Passing false prevents 500 error, just rejects CORS cleanly
+            callback(null, false);
         }
     },
     credentials: true,
