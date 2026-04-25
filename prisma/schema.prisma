@@ -58,15 +58,33 @@ model Application {
   submittedAt DateTime @default(now())
 }
 
-// Represents Admin Users for the Dashboard
-model User {
+// Represents Blog Posts
+model BlogPost {
   id        String   @id @default(cuid())
-  name      String?
-  email     String   @unique
-  password  String
-  role      String   @default("admin") // Can be "superadmin" or "admin"
+  title     String
+  slug      String   @unique
+  content   String   @db.Text
+  excerpt   String   @db.Text
+  image     String?
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  category  String?
+  tags      String[]
+  published Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+// Update User model to include relation to BlogPost
+model User {
+  id        String     @id @default(cuid())
+  name      String?
+  email     String     @unique
+  password  String
+  role      String     @default("admin") // Can be "superadmin" or "admin"
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  posts     BlogPost[]
 }
 
 // Represents Contact Form submissions

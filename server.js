@@ -10,6 +10,7 @@ import jobRoutes from './routes/jobs.js';
 import applicationRoutes from './routes/applications.js';
 import userRoutes from './routes/users.js';
 import contactRoutes from './routes/contacts.js';
+import blogRoutes from './routes/blogPosts.js';
 
 dotenv.config();
 
@@ -48,6 +49,7 @@ app.use('/api/jobs', jobRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/contacts', contactRoutes);
+app.use('/api/blog', blogRoutes);
 
 // Basic health check route
 app.get('/', (req, res) => {
